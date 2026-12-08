@@ -1,0 +1,286 @@
+{
+  "project_title": "繡線裡的語言：巴勒斯坦 Tatreez 幾何符號學與加薩記憶互動典藏",
+  "last_updated": "2026-12-08",
+  "items": [
+    {
+      "id": "cypress",
+      "motif_name_zh": "加薩柏樹",
+      "motif_name_en": "Gaza Cypress",
+      "motif_name_ar": "السرو",
+      "region": "加薩與巴勒斯坦南部（Gaza & Southern Palestine）",
+      "colors": {
+        "primary": "#8B1E24",
+        "secondary": "#2E4032",
+        "accent": "#C9A25E"
+      },
+      "svg_grid": [
+        [0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 2, 1, 2, 0, 0, 0, 0],
+        [0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0],
+        [0, 0, 0, 2, 1, 2, 1, 2, 0, 0, 0],
+        [0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0],
+        [0, 0, 2, 1, 2, 1, 2, 1, 2, 0, 0],
+        [0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0],
+        [0, 2, 1, 2, 1, 2, 1, 2, 1, 2, 0],
+        [0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0],
+        [0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 2, 2, 2, 0, 0, 0, 0]
+      ],
+      "symbolism": {
+        "traditional": "細長且左右對稱的圓錐形樹冠，常連續繡於傳統長袍（thobe）側邊與下擺。自然界中的柏樹壽命長達數百年，在巴勒斯坦刺繡中被視為「生命之樹」的化身之一。",
+        "contemporary": "在當代加薩記憶中，柏樹象徵堅毅（steadfastness / صمود）、文化延續性與深植於土地、不因戰火而斷裂的生命力。"
+      },
+      "motif_source_url": "https://tatreeztraditions.com/blogs/motif-library/cypress-tree-motifs",
+      "poetry": {
+        "author_zh": "韓德・喬達",
+        "author_ar": "هند جودة",
+        "author_en": "Hind Joudah",
+        "context": "當代加薩女詩人，2023 年 10 月發表〈戰時的詩人〉，以近乎愧疚的溫柔筆觸，記錄倖存者面對土地與生命受創時的無力與深情。",
+        "arabic_text": "ماذا يعني أن تكون شاعرا في زمن الحرب؟\nهذا يعني أن تعتذر،\nأن تكثر من الاعتذار،\nللأشجار المحترقة،\nللعصافير التي بلا أعشاش،\nللبيوت المسحوقة.",
+        "zh_translation": "在戰火時期身為一名詩人意味著什麼？意味著你必須道歉，不斷地道歉——向被焚毀的樹木、向失去巢穴的鳥兒、向被碾碎的家園。",
+        "en_translation": "What does it mean to be a poet in a time of war? It means to apologize, to apologize profusely, to the burned trees, to the birds without nests, to the crushed houses.",
+        "grammar_notes": [
+          {
+            "word": "شاعرا",
+            "transliteration": "shāʿiran",
+            "grammar": "詞根 ش-ع-ر｜賓格不定名詞（خبر تكون）",
+            "meaning_zh": "身為一名詩人",
+            "nuance": "接在動詞 تكون（成為）之後作述語，故採賓格不定式，與後文「不斷道歉」的道德重擔形成對比。"
+          },
+          {
+            "word": "تعتذر",
+            "transliteration": "taʿtadhir",
+            "grammar": "詞根 ع-ذ-ر｜第八型現在式動詞（Form VIII）",
+            "meaning_zh": "道歉、致歉",
+            "nuance": "後接介係詞 لـ（向……），表達詩人不是對人，而是對樹木、鳥巢與房屋等萬物謙卑致歉。"
+          },
+          {
+            "word": "المحترقة",
+            "transliteration": "al-muḥtariqa",
+            "grammar": "詞根 ح-ر-ق｜第八型主動分詞（陰性單數）",
+            "meaning_zh": "被焚毀的、燃燒中的",
+            "nuance": "阿拉伯語中「非人類複數（الأشجار，樹木）」在文法上視為陰性單數，因此形容詞採用陰性單數形式。"
+          },
+          {
+            "word": "المسحوقة",
+            "transliteration": "al-masḥūqa",
+            "grammar": "詞根 س-ح-ق｜被動分詞（اسم مفعول）",
+            "meaning_zh": "被碾碎的",
+            "nuance": "同樣以陰性單數修飾「房屋（البيوت）」，字面帶有「磨碎、壓成粉末」的沉重畫面感。"
+          }
+        ],
+        "source_url": "https://www.shaeirat-project.com/%D8%BA%D8%B2%D9%91%D8%A9"
+      }
+    },
+    {
+      "id": "star_of_bethlehem",
+      "motif_name_zh": "伯利恆之星（八芒星）",
+      "motif_name_en": "Star of Bethlehem",
+      "motif_name_ar": "نجمة بيت لحم",
+      "region": "伯利恆與巴勒斯坦中部（Bethlehem）",
+      "colors": {
+        "primary": "#9E2A2B",
+        "secondary": "#D4A373",
+        "accent": "#3D2B1F"
+      },
+      "svg_grid": [
+        [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 1, 2, 1, 0, 0, 0, 0],
+        [0, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0],
+        [0, 0, 0, 1, 2, 1, 2, 1, 0, 0, 0],
+        [0, 1, 1, 2, 1, 2, 1, 2, 1, 1, 0],
+        [1, 2, 1, 1, 2, 2, 2, 1, 1, 2, 1],
+        [0, 1, 1, 2, 1, 2, 1, 2, 1, 1, 0],
+        [0, 0, 0, 1, 2, 1, 2, 1, 0, 0, 0],
+        [0, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0],
+        [0, 0, 0, 0, 1, 2, 1, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]
+      ],
+      "symbolism": {
+        "traditional": "由兩個交錯旋轉的正方形構成對稱八角星，常繡於長袍胸口方塊（qabbeh）中央。歷史上與古代迦南豐饒女神阿斯塔蒂（Astarte）相連，代表愛與家庭。",
+        "contemporary": "八芒星的光芒幾何象徵在黑夜中不滅的希望、精神庇護與對平安的祈願。"
+      },
+      "motif_source_url": "https://en.wikipedia.org/wiki/Tatreez",
+      "poetry": {
+        "author_zh": "希芭・阿布・納達",
+        "author_ar": "هبة أبو ندى",
+        "author_en": "Hiba Abu Nada",
+        "context": "加薩詩人暨小說家（1991–2023 年 10 月於加薩空襲中罹難），她的詩句在極度狹窄的圍城與黑暗中，為眾人敞開一處心靈庇護所。",
+        "arabic_text": "لو، يا ضيا، ضاقت مجرّاتُ العوالمِ كلِّها،\nفقل ادخلوا قلبي، جميعاً، آمنين.",
+        "zh_translation": "啊，光芒（Diya）啊，倘若宇宙間所有的星系都變得狹窄，就請對眾人說：「你們都進到我心裡來吧，在此平安無虞。」",
+        "en_translation": "If, O Light, the galaxies of all worlds grow narrow, then say: enter my heart, all of you, in safety.",
+        "grammar_notes": [
+          {
+            "word": "ضيا",
+            "transliteration": "ḍiyā",
+            "grammar": "詞根 ض-و-ء｜呼格名詞（簡化自 ضياء）",
+            "meaning_zh": "光芒啊",
+            "nuance": "詩人使用呼格詞 يا 呼喚「光芒」，在阿拉伯詩歌中常兼具人名與自然光輝的雙重意象。"
+          },
+          {
+            "word": "ضاقت",
+            "transliteration": "ḍāqat",
+            "grammar": "詞根 ض-ي-ق｜過去式陰性動詞",
+            "meaning_zh": "變得狹窄、緊迫",
+            "nuance": "承接假設連詞 لو（倘若），與後文「宇宙星系」的宏大形成強烈反差，凸顯現實空間的壓迫。"
+          },
+          {
+            "word": "مجرّاتُ العوالمِ",
+            "transliteration": "majarrātu l-ʿawālimi",
+            "grammar": "正偏組合（إضافة）｜複數主格＋屬格",
+            "meaning_zh": "諸世界的星系",
+            "nuance": "將視角從加薩拉升至整個宇宙，反襯人類內心所能提供的寬廣庇護。"
+          },
+          {
+            "word": "آمنين",
+            "transliteration": "āminīn",
+            "grammar": "詞根 أ-م-ن｜狀態語（حال），陽性複數賓格",
+            "meaning_zh": "平安無虞地",
+            "nuance": "呼應經典語境中「入城者皆得平安」的祝福語氣，是全句最溫柔的落點。"
+          }
+        ],
+        "source_url": "https://assafirarabi.com/ar/56427/2023/11/27/%D9%81%D9%86%D9%91%D8%A7%D9%86%D8%A7%D8%AA-%D8%BA%D8%B2%D9%91%D8%A9-%D9%88%D8%A3%D8%AF%D9%8A%D8%A8%D8%A7%D8%AA%D9%91%D9%87%D8%A7-%D8%A7%D9%84%D8%B4%D9%87%D9%8A%D8%AF%D8%A7%D8%AA/"
+      }
+    },
+    {
+      "id": "olive_branch",
+      "motif_name_zh": "橄欖枝",
+      "motif_name_en": "Olive Branch",
+      "motif_name_ar": "غصن الزيتون",
+      "region": "巴勒斯坦全境（All Regions of Palestine）",
+      "colors": {
+        "primary": "#3A5A40",
+        "secondary": "#8B1E24",
+        "accent": "#A3B18A"
+      },
+      "svg_grid": [
+        [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0],
+        [0, 0, 0, 0, 0, 0, 0, 1, 2, 1, 0],
+        [0, 0, 0, 0, 1, 1, 0, 1, 1, 0, 0],
+        [0, 0, 0, 0, 1, 2, 1, 1, 0, 0, 0],
+        [0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0],
+        [0, 0, 1, 1, 0, 1, 0, 1, 2, 1, 0],
+        [0, 0, 1, 2, 1, 1, 1, 1, 1, 0, 0],
+        [0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0],
+        [0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0],
+        [0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+        [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      ],
+      "symbolism": {
+        "traditional": "以對稱斜向延伸的枝幹與幾何化葉片組成，常沿衣領、袖口或垂直飾帶重複出現，反映橄欖樹在巴勒斯坦農耕與家庭經濟中的核心地位。",
+        "contemporary": "象徵和平、世代延續、對土地的深厚依戀，以及在看似枯竭的環境中仍堅持播種希望的信念。"
+      },
+      "motif_source_url": "https://asherahjewellery.co.uk/blogs/blog/tatreez-motifs-and-their-meanings-a-cultural-deep-dive",
+      "poetry": {
+        "author_zh": "妮瑪・哈桑",
+        "author_ar": "نعمة حسن",
+        "author_en": "Ni'ma Hassan",
+        "context": "當代加薩女詩人，詩句收錄於 2025 年出版的加薩詩選《加薩……死前還有生活嗎？》，以農耕與自然的意象書寫絕境中的盼望。",
+        "arabic_text": "شاعرٌ كل يوم يرسم قمحًا على شجرته الميتة.. وتصدقه العصافير.",
+        "zh_translation": "一位詩人每天都在他枯死的樹上畫出麥穗……而鳥兒們相信了他。",
+        "en_translation": "A poet every day draws wheat on his dead tree.. and the birds believe him.",
+        "grammar_notes": [
+          {
+            "word": "يرسم",
+            "transliteration": "yarsum",
+            "grammar": "詞根 ر-س-م｜第三人稱陽性現在式動詞",
+            "meaning_zh": "描繪、畫出",
+            "nuance": "搭配時間狀語 كل يوم（每天），現在式動詞呈現持續不斷、不願放棄的日常儀式感。"
+          },
+          {
+            "word": "قمحًا",
+            "transliteration": "qamḥan",
+            "grammar": "詞根 ق-م-ح｜賓格不定名詞",
+            "meaning_zh": "麥穗、小麥",
+            "nuance": "小麥是巴勒斯坦土地最基礎的糧食象徵，詩人用畫筆代替泥土孕育生機。"
+          },
+          {
+            "word": "شجرته الميتة",
+            "transliteration": "shajaratihi l-mayyita",
+            "grammar": "陰性名詞＋屬格代詞＋形容詞",
+            "meaning_zh": "他那棵枯死的樹",
+            "nuance": "詞尾 -ه（他的）標記出人與樹之間親密的歸屬關係，即便樹已枯死仍被視作己出。"
+          },
+          {
+            "word": "تصدقه",
+            "transliteration": "tuṣaddiquhu",
+            "grammar": "詞根 ص-د-ق｜第二型動詞（Form II）＋受詞代詞",
+            "meaning_zh": "相信他",
+            "nuance": "第二型動詞帶有「認定為真」的強度；鳥兒願意相信畫出來的麥穗，是全句最動人的詩意逆轉。"
+          }
+        ],
+        "source_url": "https://www.elbalad.news/6626049"
+      }
+    },
+    {
+      "id": "key_of_return",
+      "motif_name_zh": "歸鄉之鑰",
+      "motif_name_en": "The Key of Return",
+      "motif_name_ar": "مفتاح العودة",
+      "region": "當代流離記憶與全境（Diaspora & Contemporary Palestine）",
+      "colors": {
+        "primary": "#6B2737",
+        "secondary": "#B08968",
+        "accent": "#2B2D42"
+      },
+      "svg_grid": [
+        [0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0],
+        [0, 0, 1, 2, 0, 0, 0, 2, 1, 0, 0],
+        [0, 0, 1, 0, 0, 2, 0, 0, 1, 0, 0],
+        [0, 0, 1, 2, 0, 0, 0, 2, 1, 0, 0],
+        [0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0],
+        [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0],
+        [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]
+      ],
+      "symbolism": {
+        "traditional": "由幾何化齒狀結構與長軸線條構成，是 1948 年後發展並廣泛融入當代 Tatreez 織品的核心記憶符號。",
+        "contemporary": "源自 1948 年「大災難日」（Nakba）被迫離鄉者隨身帶走的家門鑰匙，象徵流離失所的創傷記憶、身分憑證與堅定不移的歸鄉權利。"
+      },
+      "motif_source_url": "https://asherahjewellery.co.uk/blogs/blog/tatreez-motifs-and-their-meanings-a-cultural-deep-dive",
+      "poetry": {
+        "author_zh": "納賽爾・拉巴赫",
+        "author_ar": "ناصر رباح",
+        "author_en": "Nasser Rabah",
+        "context": "當代加薩詩人，於停電與戰火中用手機備忘錄寫下詩集《無盡之戰》（2025 年巴勒斯坦文化部出版），真實刻畫人們在逃難瞬間搶救家園憑證的動作。",
+        "arabic_text": "في الحرب تترك قلبك جانباً وتنقذ صرّة الأوراق: صورتك القديمة عند باب المدرسة، ملكية بيتك المهدوم، شهادة ميلاد ابنك.",
+        "zh_translation": "在戰爭裡，你把心暫且擱在一旁，搶救那包文件：你在校門口的舊照片、那棟已被夷平房子的地契、你孩子的出生證明。",
+        "en_translation": "In war, you leave your heart aside and rescue the bundle of papers: your old photo at the school gate, the deed to your demolished house, your son's birth certificate.",
+        "grammar_notes": [
+          {
+            "word": "صرّة الأوراق",
+            "transliteration": "ṣurrata l-awrāq",
+            "grammar": "正偏組合（إضافة）｜名詞＋複數屬格",
+            "meaning_zh": "那包文件、紙包",
+            "nuance": "صرّة 原指用布巾緊緊包紮起來的小包袱，帶有逃難時倉促卻珍重攜帶的歷史畫面。"
+          },
+          {
+            "word": "ملكية",
+            "transliteration": "milkiyyat",
+            "grammar": "詞根 م-ل-ك｜詞源名詞（مصدر صناعي）",
+            "meaning_zh": "所有權、地契",
+            "nuance": "即使實體房屋已經消失，紙上的所有權依然是證明記憶與土地連結的最後憑證。"
+          },
+          {
+            "word": "المهدوم",
+            "transliteration": "al-mahdūm",
+            "grammar": "詞根 ه-د-م｜被動分詞（اسم مفعول）",
+            "meaning_zh": "被夷平的、被拆毀的",
+            "nuance": "與「房屋（بيتك）」並列，形成「房子已毀、地契猶存」的荒謬與悲傷張力。"
+          },
+          {
+            "word": "شهادة ميلاد",
+            "transliteration": "shahādat mīlād",
+            "grammar": "正偏組合（إضافة）｜兩個名詞並列",
+            "meaning_zh": "出生證明",
+            "nuance": "在死亡環伺的語境下，出生證明與舊照片共同構成「我們確實存在過」的證詞。"
+          }
+        ],
+        "source_url": "https://moc.pna.ps/files/server/GazaBooks/releases/%D8%A7%D9%84%D8%AD%D8%B1%D8%A8%20%D9%84%D8%A7%20%D8%AA%D9%86%D8%AA%D9%87%D9%8A.pdf"
+      }
+    }
+  ]
+}
