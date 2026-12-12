@@ -7,11 +7,10 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- 巴勒斯坦紡織視覺語言：四層無縫平鋪背景（棉布底色 + feTurbulence 織紋 + Keffiyeh 漁網 + Tatreez 56px SVG Pattern） -->
+  <!-- 巴勒斯坦紡織視覺語言：四層無縫平鋪背景 -->
   <div class="textile-bg" aria-hidden="true">
     <svg class="textile-svg" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <!-- 第一層：極淡棉布織紋雜訊 (opacity 0.04) -->
         <filter id="cotton-weave-noise" x="0%" y="0%" width="100%" height="100%">
           <feTurbulence
             type="fractalNoise"
@@ -24,9 +23,7 @@
           <feColorMatrix type="saturate" values="0" />
         </filter>
 
-        <!-- 第三層：56px Tatreez 十字繡幾何單元（中心 Pasha's Tent 凹陷方形 + 四角小菱形/三角形） -->
         <pattern id="tatreez-pasha-pattern" width="56" height="56" patternUnits="userSpaceOnUse">
-          <!-- 中心 Pasha's Tent 凹陷方形（四邊向內微凹的刺繡幾何） -->
           <path
             d="M17 17 Q28 22 39 17 Q34 28 39 39 Q28 34 17 39 Q22 28 17 17 Z"
             fill="none"
@@ -37,7 +34,6 @@
             stroke-linecap="round"
             stroke-linejoin="round"
           />
-          <!-- 中心十字繡小菱形芯 -->
           <path
             d="M28 23 L33 28 L28 33 L23 28 Z"
             fill="none"
@@ -46,8 +42,6 @@
             stroke-width="1"
             stroke-dasharray="1.8 1.6"
           />
-
-          <!-- 四角小菱形／三角形邊飾 -->
           <path
             d="M0 0 L8 0 L0 8 Z M56 0 L48 0 L56 8 Z M0 56 L8 56 L0 48 Z M56 56 L48 56 L56 48 Z"
             fill="none"
@@ -64,17 +58,13 @@
             stroke-width="0.95"
             stroke-dasharray="1.6 1.6"
           />
-
-          <!-- 第四層極小紅色線結點（面積遠小於 3%） -->
           <circle cx="28" cy="28" r="1.1" fill="#EE2A35" fill-opacity="0.45" />
           <circle cx="6" cy="6" r="0.85" fill="#EE2A35" fill-opacity="0.35" />
           <circle cx="50" cy="50" r="0.85" fill="#EE2A35" fill-opacity="0.35" />
         </pattern>
       </defs>
 
-      <!-- 套用 Tatreez 56px 圖樣層 -->
       <rect width="100%" height="100%" fill="url(#tatreez-pasha-pattern)" />
-      <!-- 疊加織紋雜訊層 -->
       <rect width="100%" height="100%" filter="url(#cotton-weave-noise)" opacity="0.04" />
     </svg>
   </div>
@@ -102,9 +92,7 @@
         <span class="hint">點擊圖騰切換符號與詩文</span>
       </div>
 
-      <div id="motif-tabs" class="motif-tabs" role="tablist" aria-label="刺繡圖騰選單">
-        <!-- 由 app.js 動態產生 -->
-      </div>
+      <div id="motif-tabs" class="motif-tabs" role="tablist" aria-label="刺繡圖騰選單"></div>
 
       <div class="canvas-stage">
         <div class="fabric-frame">
@@ -178,8 +166,57 @@
           <h4>阿拉伯文詞根與語法導讀</h4>
           <span class="hint">點擊下方任一詞卡展開詞根與語境解析</span>
         </div>
-        <div id="grammar-grid" class="grammar-grid">
-          <!-- 由 app.js 動態產生可點擊詞卡 -->
+        <div id="grammar-grid" class="grammar-grid"></div>
+      </div>
+    </section>
+
+    <!-- 第三區塊：數位 Tatreez 應援名片生成器（1080x1920 IG Story） -->
+    <section class="panel vine-frame card-generator-panel" aria-label="數位 Tatreez 應援名片生成器">
+      <span class="stitch-node node-tl" aria-hidden="true"></span>
+      <span class="stitch-node node-tr" aria-hidden="true"></span>
+      <span class="stitch-node node-bl" aria-hidden="true"></span>
+      <span class="stitch-node node-br" aria-hidden="true"></span>
+
+      <div class="panel-header">
+        <h2>03｜數位 Tatreez 應援名片生成器（IG Story 9:16）</h2>
+        <span class="badge">1080 × 1920 高解析匯出</span>
+      </div>
+
+      <div class="generator-grid">
+        <div class="generator-controls">
+          <p class="generator-intro">
+            自由搭配傳統 Tatreez 幾何圖騰與當代加薩阿拉伯文詩句，即時生成適合分享至 Instagram Story 的文化記憶聲援卡片。
+          </p>
+
+          <div class="control-group">
+            <label for="card-motif-select">1. 選擇刺繡圖騰</label>
+            <select id="card-motif-select"></select>
+          </div>
+
+          <div class="control-group">
+            <label for="card-poem-select">2. 選擇加薩詩句</label>
+            <select id="card-poem-select"></select>
+          </div>
+
+          <div class="control-actions">
+            <button type="button" id="sync-current-btn" class="btn-secondary">
+              套用目前解碼器中的圖騰與詩句
+            </button>
+            <button type="button" id="download-card-btn" class="btn-primary">
+              下載 IG Story 應援圖卡 (.png)
+            </button>
+          </div>
+
+          <p class="ipad-tip">
+            平板／手機小提示：點擊下載後若未自動存檔，可直接<strong>長按右側預覽圖</strong>，選擇「儲存到照片」即可。
+          </p>
+        </div>
+
+        <div class="generator-preview">
+          <div class="story-frame">
+            <canvas id="story-canvas" width="1080" height="1920" aria-label="IG Story 應援名片預覽"></canvas>
+            <img id="story-preview-img" class="story-preview-img" alt="IG Story 應援名片預覽圖" />
+          </div>
         </div>
       </div>
     </section>
