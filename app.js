@@ -1,7 +1,8 @@
 const SVG_NS = "http://www.w3.org/2000/svg";
 
 let archiveItems = [];
-let activeId = null;
+let activeMotifId = null;
+let activePoemId = null;
 
 async function initArchive() {
   try {
@@ -16,7 +17,8 @@ async function initArchive() {
       return;
     }
 
-    renderTabs();
+    renderMotifTabs();
+    renderPoemTabs();
     initGeneratorControls();
     selectMotif(archiveItems[0].id);
   } catch (error) {
@@ -26,7 +28,7 @@ async function initArchive() {
   }
 }
 
-function renderTabs() {
+function renderMotifTabs() {
   const container = document.getElementById("motif-tabs");
   container.innerHTML = "";
 
@@ -44,11 +46,30 @@ function renderTabs() {
   });
 }
 
+function renderPoemTabs() {
+  const container = document.getElementById("poem-tabs");
+  container.innerHTML = "";
+
+  archiveItems.forEach((item) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "poem-tab";
+    btn.dataset.id = item.id;
+    btn.innerHTML = `
+      <span class="tab-zh">${item.poetry.author_zh}</span>
+      <span class="tab-ar" dir="rtl" lang="ar">${item.poetry.author_ar}</span>
+      <span class="tab-sub">對應圖騰：${item.motif_name_zh}</span>
+    `;
+    btn.addEventListener("click", () => selectPoem(item.id));
+    container.appendChild(btn);
+  });
+}
+
 function selectMotif(id) {
   const item = archiveItems.find((entry) => entry.id === id);
   if (!item) return;
 
-  activeId = id;
+  activeMotifId = id;
 
   document.querySelectorAll(".motif-tab").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.id === id);
@@ -64,6 +85,25 @@ function selectMotif(id) {
   document.getElementById("symbol-contemporary").textContent = item.symbolism.contemporary;
   document.getElementById("motif-source-link").href = item.motif_source_url;
 
+  const motifSelect = document.getElementById("card-motif-select");
+  if (motifSelect) {
+    motifSelect.value = id;
+  }
+
+  // 點選圖騰時，同步切換為該圖騰的配對詩文
+  selectPoem(id);
+}
+
+function selectPoem(id) {
+  const item = archiveItems.find((entry) => entry.id === id);
+  if (!item) return;
+
+  activePoemId = id;
+
+  document.querySelectorAll(".poem-tab").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.id === id);
+  });
+
   const { poetry } = item;
   document.getElementById("author-name").textContent =
     `${poetry.author_zh}（${poetry.author_ar} / ${poetry.author_en}）`;
@@ -75,10 +115,8 @@ function selectMotif(id) {
 
   renderGrammarCards(poetry.grammar_notes);
 
-  const motifSelect = document.getElementById("card-motif-select");
   const poemSelect = document.getElementById("card-poem-select");
-  if (motifSelect && poemSelect) {
-    motifSelect.value = id;
+  if (poemSelect) {
     poemSelect.value = id;
     drawStoryCard();
   }
@@ -205,9 +243,9 @@ function initGeneratorControls() {
   poemSelect.addEventListener("change", drawStoryCard);
 
   syncBtn.addEventListener("click", () => {
-    if (!activeId) return;
-    motifSelect.value = activeId;
-    poemSelect.value = activeId;
+    if (!activeMotifId || !activePoemId) return;
+    motifSelect.value = activeMotifId;
+    poemSelect.value = activePoemId;
     drawStoryCard();
   });
 
