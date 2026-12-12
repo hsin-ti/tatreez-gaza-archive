@@ -21,7 +21,7 @@ async function initArchive() {
   } catch (error) {
     console.error(error);
     document.getElementById("motif-title-zh").textContent =
-      "讀取 data.json 失敗，請確認檔案已上傳至同一資料夾。";
+      "讀取 data.json 失敗，請確認檔案位於同一資料夾並透過 GitHub Pages 開啟。";
   }
 }
 
@@ -49,15 +49,12 @@ function selectMotif(id) {
 
   activeId = id;
 
-  // 更新選單按鈕狀態
   document.querySelectorAll(".motif-tab").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.id === id);
   });
 
-  // 繪製真實十字繡 SVG 網格
   renderCrossStitchSVG(item.svg_grid, item.colors);
 
-  // 更新左欄圖騰資訊
   document.getElementById("motif-title-zh").textContent =
     `${item.motif_name_zh}（${item.motif_name_en}）`;
   document.getElementById("motif-title-ar").textContent = item.motif_name_ar;
@@ -66,7 +63,6 @@ function selectMotif(id) {
   document.getElementById("symbol-contemporary").textContent = item.symbolism.contemporary;
   document.getElementById("motif-source-link").href = item.motif_source_url;
 
-  // 更新右欄詩歌與阿拉伯文語義導讀
   const { poetry } = item;
   document.getElementById("author-name").textContent =
     `${poetry.author_zh}（${poetry.author_ar} / ${poetry.author_en}）`;
@@ -76,22 +72,44 @@ function selectMotif(id) {
   document.getElementById("en-translation").textContent = poetry.en_translation;
   document.getElementById("poetry-source-link").href = poetry.source_url;
 
-  // 更新詞彙語法解析卡片
+  renderGrammarCards(poetry.grammar_notes);
+}
+
+function renderGrammarCards(notes) {
   const grammarGrid = document.getElementById("grammar-grid");
   grammarGrid.innerHTML = "";
 
-  poetry.grammar_notes.forEach((note) => {
-    const card = document.createElement("div");
+  notes.forEach((note, index) => {
+    const card = document.createElement("button");
+    card.type = "button";
     card.className = "grammar-card";
+    if (index === 0) {
+      card.classList.add("is-open");
+      card.setAttribute("aria-expanded", "true");
+    } else {
+      card.setAttribute("aria-expanded", "false");
+    }
+
     card.innerHTML = `
       <div class="grammar-word-row">
         <span class="grammar-translit">${note.transliteration}</span>
         <span class="grammar-ar" dir="rtl" lang="ar">${note.word}</span>
       </div>
-      <p class="grammar-tag">${note.grammar}</p>
-      <p class="grammar-meaning">${note.meaning_zh}</p>
-      <p class="grammar-nuance">${note.nuance}</p>
+      <div class="grammar-summary">
+        <span class="grammar-meaning">${note.meaning_zh}</span>
+        <span class="grammar-toggle-icon" aria-hidden="true">▾</span>
+      </div>
+      <div class="grammar-details">
+        <p class="grammar-tag">${note.grammar}</p>
+        <p class="grammar-nuance">${note.nuance}</p>
+      </div>
     `;
+
+    card.addEventListener("click", () => {
+      const isOpen = card.classList.toggle("is-open");
+      card.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+
     grammarGrid.appendChild(card);
   });
 }
@@ -105,7 +123,6 @@ function renderCrossStitchSVG(grid, colors) {
   const cellSize = 220 / cols;
   const pad = cellSize * 0.2;
 
-  // 繪製亞麻布底格線
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
       const x = c * cellSize;
@@ -117,7 +134,7 @@ function renderCrossStitchSVG(grid, colors) {
       bgRect.setAttribute("width", cellSize);
       bgRect.setAttribute("height", cellSize);
       bgRect.setAttribute("fill", "none");
-      bgRect.setAttribute("stroke", "rgba(130, 105, 80, 0.16)");
+      bgRect.setAttribute("stroke", "rgba(74, 93, 58, 0.16)");
       bgRect.setAttribute("stroke-width", "0.6");
       svg.appendChild(bgRect);
 
