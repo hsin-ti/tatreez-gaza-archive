@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>繡線裡的語言｜巴勒斯坦 Tatreez 幾何符號學與加薩記憶典藏</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <p class="eyebrow">Digital Humanities &amp; Arabic Literary Archive</p>
+      <h1>繡線裡的語言：巴勒斯坦 Tatreez 幾何符號學與加薩記憶</h1>
+      <p class="subtitle">
+        拒絕生成虛假圖騰，以真實傳統十字繡網格為索引，透過 AI 輔助阿拉伯語雙語語義轉譯，聽見戰火下的第一手生命故事。
+      </p>
+    </div>
+  </header>
+
+  <main class="archive-layout">
+    <!-- 左欄：互動式 SVG 刺繡網格解碼器 -->
+    <section class="panel decoder-panel" aria-label="互動式 SVG 刺繡網格解碼器">
+      <div class="panel-header">
+        <h2>01｜Tatreez 幾何網格解碼器</h2>
+        <span class="hint">點擊下方圖騰切換解析</span>
+      </div>
+
+      <div id="motif-tabs" class="motif-tabs" role="tablist" aria-label="刺繡圖騰選單">
+        <!-- 由 app.js 動態產生按鈕 -->
+      </div>
+
+      <div class="canvas-stage">
+        <div class="fabric-frame">
+          <svg
+            id="tatreez-svg"
+            viewBox="0 0 220 220"
+            role="img"
+            aria-label="傳統巴勒斯坦 Tatreez 幾何十字繡網格"
+          ></svg>
+        </div>
+        <div class="motif-meta">
+          <div class="motif-titles">
+            <h3 id="motif-title-zh">載入中...</h3>
+            <p id="motif-title-ar" class="arabic-title" dir="rtl" lang="ar"></p>
+          </div>
+          <p id="motif-region" class="region-badge"></p>
+        </div>
+      </div>
+
+      <div class="symbolism-box">
+        <div class="symbolism-card">
+          <h4>傳統與歷史意涵</h4>
+          <p id="symbol-traditional"></p>
+        </div>
+        <div class="symbolism-card">
+          <h4>當代記憶與象徵</h4>
+          <p id="symbol-contemporary"></p>
+        </div>
+        <a id="motif-source-link" class="source-link" href="#" target="_blank" rel="noopener noreferrer">
+          查看圖騰文化考據出處 ↗
+        </a>
+      </div>
+    </section>
+
+    <!-- 右欄：個體故事與阿拉伯文語義轉譯面板 -->
+    <section class="panel poetry-panel" aria-label="個體故事與阿拉伯文語義轉譯面板">
+      <div class="panel-header">
+        <h2>02｜加薩原聲與 AI 雙語語義導讀</h2>
+        <span class="badge">真實文本 × 語言解析</span>
+      </div>
+
+      <article class="poem-stage">
+        <div class="author-row">
+          <div>
+            <h3 id="author-name"></h3>
+            <p id="author-context" class="author-context"></p>
+          </div>
+        </div>
+
+        <blockquote id="arabic-text" class="arabic-poem" dir="rtl" lang="ar"></blockquote>
+
+        <div class="translations">
+          <div class="trans-block">
+            <span class="lang-label">繁體中文意譯</span>
+            <p id="zh-translation"></p>
+          </div>
+          <div class="trans-block">
+            <span class="lang-label">English Translation</span>
+            <p id="en-translation"></p>
+          </div>
+        </div>
+
+        <a id="poetry-source-link" class="source-link" href="#" target="_blank" rel="noopener noreferrer">
+          查看阿拉伯文原始文本出處 ↗
+        </a>
+      </article>
+
+      <div class="grammar-section">
+        <div class="grammar-header">
+          <h4>阿拉伯文詞根與語法導讀</h4>
+          <span class="hint">點擊詞卡即可閱讀語法與人文語境</span>
+        </div>
+        <div id="grammar-grid" class="grammar-grid">
+          <!-- 由 app.js 動態產生詞彙解析卡片 -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Day 2 基礎互動典藏版｜資料來源皆附原始出處連結，將於 Day 3 加入 IG Story 應援名片生成器。</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
