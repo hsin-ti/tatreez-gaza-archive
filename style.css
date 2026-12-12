@@ -472,7 +472,8 @@ body {
 }
 
 /* 第三區塊：應援名片生成器 */
-.card-generator-panel {
+.card-generator-panel,
+.donation-panel {
   grid-column: 1 / -1;
 }
 
@@ -587,6 +588,84 @@ body {
   object-fit: contain;
 }
 
+/* 第四區塊：人道援助管道 */
+.solidarity-quote {
+  font-size: 0.98rem;
+  color: var(--ink-primary);
+  background-color: var(--card-inner);
+  border-left: 4px solid var(--olive-vine);
+  padding: 0.95rem 1.15rem;
+  border-radius: 8px;
+  margin-bottom: 1.2rem;
+}
+
+.donation-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.donation-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--card-inner);
+  border: 1px solid var(--border-linen);
+  border-radius: 12px;
+  padding: 1.1rem;
+}
+
+.donation-tag {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--olive-vine);
+  background-color: rgba(74, 93, 58, 0.12);
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  margin-bottom: 0.5rem;
+}
+
+.donation-card h3 {
+  font-size: 1rem;
+  margin-bottom: 0.45rem;
+}
+
+.donation-card p {
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  margin-bottom: 1rem;
+  flex-grow: 1;
+}
+
+.donation-btn {
+  display: inline-block;
+  text-align: center;
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  background-color: var(--olive-vine);
+  color: #FAF7F0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 700;
+  transition: background-color 0.2s ease;
+}
+
+.donation-btn:hover {
+  background-color: #3a4a2d;
+}
+
+.security-note {
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+  background-color: rgba(255, 255, 255, 0.7);
+  border: 1px dashed var(--olive-soft);
+  border-radius: 8px;
+  padding: 0.75rem 0.95rem;
+}
+
 .site-footer {
   text-align: center;
   padding: 1.25rem;
@@ -596,7 +675,8 @@ body {
 
 @media (max-width: 860px) {
   .archive-layout,
-  .generator-grid {
+  .generator-grid,
+  .donation-grid {
     grid-template-columns: 1fr;
   }
 }
