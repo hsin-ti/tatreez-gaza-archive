@@ -4,71 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>繡線裡的語言｜巴勒斯坦 Tatreez 幾何符號學與加薩記憶典藏</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
-  <!-- 巴勒斯坦紡織視覺語言：四層無縫平鋪背景 -->
-  <div class="textile-bg" aria-hidden="true">
-    <svg class="textile-svg" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <filter id="cotton-weave-noise" x="0%" y="0%" width="100%" height="100%">
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.85"
-            numOctaves="3"
-            seed="7"
-            stitchTiles="stitch"
-            result="noise"
-          />
-          <feColorMatrix type="saturate" values="0" />
-        </filter>
-
-        <pattern id="tatreez-pasha-pattern" width="56" height="56" patternUnits="userSpaceOnUse">
-          <path
-            d="M17 17 Q28 22 39 17 Q34 28 39 39 Q28 34 17 39 Q22 28 17 17 Z"
-            fill="none"
-            stroke="#111111"
-            stroke-opacity="0.12"
-            stroke-width="1.15"
-            stroke-dasharray="2.4 1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-          <path
-            d="M28 23 L33 28 L28 33 L23 28 Z"
-            fill="none"
-            stroke="#111111"
-            stroke-opacity="0.12"
-            stroke-width="1"
-            stroke-dasharray="1.8 1.6"
-          />
-          <path
-            d="M0 0 L8 0 L0 8 Z M56 0 L48 0 L56 8 Z M0 56 L8 56 L0 48 Z M56 56 L48 56 L56 48 Z"
-            fill="none"
-            stroke="#111111"
-            stroke-opacity="0.12"
-            stroke-width="1"
-            stroke-dasharray="2 1.8"
-          />
-          <path
-            d="M28 3 L31 6 L28 9 L25 6 Z M28 47 L31 50 L28 53 L25 50 Z M3 28 L6 25 L9 28 L6 31 Z M47 28 L50 25 L53 28 L50 31 Z"
-            fill="none"
-            stroke="#111111"
-            stroke-opacity="0.12"
-            stroke-width="0.95"
-            stroke-dasharray="1.6 1.6"
-          />
-          <circle cx="28" cy="28" r="1.1" fill="#EE2A35" fill-opacity="0.45" />
-          <circle cx="6" cy="6" r="0.85" fill="#EE2A35" fill-opacity="0.35" />
-          <circle cx="50" cy="50" r="0.85" fill="#EE2A35" fill-opacity="0.35" />
-        </pattern>
-      </defs>
-
-      <rect width="100%" height="100%" fill="url(#tatreez-pasha-pattern)" />
-      <rect width="100%" height="100%" filter="url(#cotton-weave-noise)" opacity="0.04" />
-    </svg>
-  </div>
-
   <header class="site-header">
     <div class="header-inner vine-frame">
       <span class="stitch-node node-tl" aria-hidden="true"></span>
@@ -293,6 +231,6 @@
     <p>《繡線裡的語言》數位人文典藏計畫｜暖棉布紡織視覺系統（無外部依賴靜態版）</p>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
