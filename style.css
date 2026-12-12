@@ -1,682 +1,446 @@
-:root {
-  --cotton-base: #F3EDE1;
-  --card-surface: rgba(250, 247, 240, 0.92);
-  --card-inner: #F7F2E8;
-  --ink-primary: #1E1916;
-  --ink-secondary: #544A41;
-  --olive-vine: #4A5D3A;
-  --olive-soft: rgba(74, 93, 58, 0.28);
-  --crimson-node: #EE2A35;
-  --border-linen: rgba(17, 17, 17, 0.14);
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  position: relative;
-  font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-  background-color: var(--cotton-base);
-  background-image:
-    repeating-linear-gradient(
-      45deg,
-      rgba(17, 17, 17, 0.09) 0px,
-      rgba(17, 17, 17, 0.09) 1px,
-      transparent 1px,
-      transparent 16px
-    ),
-    repeating-linear-gradient(
-      -45deg,
-      rgba(17, 17, 17, 0.09) 0px,
-      rgba(17, 17, 17, 0.09) 1px,
-      transparent 1px,
-      transparent 16px
-    );
-  color: var(--ink-primary);
-  line-height: 1.7;
-  min-height: 100vh;
-}
-
-.textile-bg {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.textile-svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.site-header,
-.archive-layout,
-.site-footer {
-  position: relative;
-  z-index: 1;
-}
-
-.site-header {
-  padding: 1.75rem 1.25rem 0.5rem;
-}
-
-.header-inner {
-  max-width: 1180px;
-  margin: 0 auto;
-  background-color: var(--card-surface);
-  border-radius: 14px;
-  padding: 1.5rem 1.75rem;
-}
-
-.vine-frame {
-  position: relative;
-  border: 1.5px solid var(--olive-vine);
-  box-shadow:
-    inset 0 0 0 4px rgba(74, 93, 58, 0.08),
-    0 6px 22px rgba(30, 25, 22, 0.06);
-  background-image:
-    linear-gradient(90deg, rgba(74, 93, 58, 0.18) 50%, transparent 50%),
-    linear-gradient(90deg, rgba(74, 93, 58, 0.18) 50%, transparent 50%);
-  background-size: 14px 2px, 14px 2px;
-  background-position: 0 4px, 0 calc(100% - 4px);
-  background-repeat: repeat-x;
-}
-
-.stitch-node {
-  position: absolute;
-  width: 6px;
-  height: 6px;
-  background-color: var(--crimson-node);
-  transform: rotate(45deg);
-  opacity: 0.78;
-}
-
-.node-tl { top: 8px; left: 8px; }
-.node-tr { top: 8px; right: 8px; }
-.node-bl { bottom: 8px; left: 8px; }
-.node-br { bottom: 8px; right: 8px; }
-
-.eyebrow {
-  font-size: 0.76rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--olive-vine);
-  font-weight: 700;
-  margin-bottom: 0.35rem;
-}
-
-.site-header h1 {
-  font-size: clamp(1.3rem, 2.5vw, 1.85rem);
-  font-weight: 700;
-  color: var(--ink-primary);
-  margin-bottom: 0.45rem;
-}
-
-.subtitle {
-  color: var(--ink-secondary);
-  font-size: 0.94rem;
-  max-width: 780px;
-}
-
-.archive-layout {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 1.25rem 1.25rem 2.75rem;
-  display: grid;
-  grid-template-columns: 1fr 1.25fr;
-  gap: 1.35rem;
-  align-items: start;
-}
-
-.panel {
-  background-color: var(--card-surface);
-  border-radius: 14px;
-  padding: 1.45rem;
-}
-
-.panel-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1rem;
-  flex-wrap: wrap;
-}
-
-.panel-header h2 {
-  font-size: 1.08rem;
-  color: var(--olive-vine);
-}
-
-.hint {
-  font-size: 0.82rem;
-  color: var(--ink-secondary);
-}
-
-.badge {
-  font-size: 0.78rem;
-  padding: 0.2rem 0.65rem;
-  border-radius: 999px;
-  background-color: rgba(74, 93, 58, 0.12);
-  color: var(--olive-vine);
-  border: 1px solid var(--olive-soft);
-  font-weight: 600;
-}
-
-.motif-tabs {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.55rem;
-  margin-bottom: 1.2rem;
-}
-
-.motif-tab {
-  background-color: var(--card-inner);
-  color: var(--ink-primary);
-  border: 1px solid var(--border-linen);
-  border-radius: 10px;
-  padding: 0.65rem 0.8rem;
-  text-align: left;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  font-family: inherit;
-}
-
-.motif-tab:hover {
-  border-color: var(--olive-vine);
-  background-color: #ffffff;
-}
-
-.motif-tab.active {
-  background-color: var(--olive-vine);
-  border-color: var(--olive-vine);
-  color: #FAF7F0;
-}
-
-.motif-tab .tab-zh {
-  display: block;
-  font-weight: 700;
-  font-size: 0.92rem;
-}
-
-.motif-tab .tab-ar {
-  display: block;
-  font-family: "Geeza Pro", "Amiri", "Traditional Arabic", serif;
-  font-size: 1rem;
-  opacity: 0.88;
-}
-
-.canvas-stage {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-bottom: 1.2rem;
-}
-
-.fabric-frame {
-  width: 100%;
-  max-width: 268px;
-  aspect-ratio: 1 / 1;
-  background-color: var(--cotton-base);
-  border-radius: 12px;
-  padding: 14px;
-  border: 1.5px solid var(--olive-soft);
-  box-shadow: inset 0 0 18px rgba(74, 93, 58, 0.08);
-  margin-bottom: 0.9rem;
-}
-
-#tatreez-svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.motif-meta {
-  width: 100%;
-  text-align: center;
-}
-
-.motif-titles {
-  display: flex;
-  justify-content: center;
-  align-items: baseline;
-  gap: 0.65rem;
-  flex-wrap: wrap;
-}
-
-.motif-titles h3 {
-  font-size: 1.2rem;
-}
-
-.arabic-title {
-  font-family: "Geeza Pro", "Amiri", "Traditional Arabic", serif;
-  font-size: 1.45rem;
-  color: var(--olive-vine);
-}
-
-.region-badge {
-  font-size: 0.84rem;
-  color: var(--ink-secondary);
-  margin-top: 0.2rem;
-}
-
-.symbolism-box {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.symbolism-card {
-  background-color: var(--card-inner);
-  border: 1px solid var(--border-linen);
-  border-radius: 10px;
-  padding: 0.85rem 1rem;
-}
-
-.symbolism-card h4 {
-  font-size: 0.86rem;
-  color: var(--olive-vine);
-  margin-bottom: 0.25rem;
-}
-
-.symbolism-card p {
-  font-size: 0.92rem;
-  color: var(--ink-primary);
-}
-
-.poem-stage {
-  background-color: var(--card-inner);
-  border: 1px solid var(--border-linen);
-  border-radius: 12px;
-  padding: 1.15rem;
-  margin-bottom: 1.2rem;
-}
-
-.author-row h3 {
-  font-size: 1.06rem;
-  margin-bottom: 0.25rem;
-}
-
-.author-context {
-  font-size: 0.88rem;
-  color: var(--ink-secondary);
-  margin-bottom: 0.95rem;
-}
-
-.arabic-poem {
-  font-family: "Geeza Pro", "Amiri", "Traditional Arabic", serif;
-  font-size: clamp(1.32rem, 2.2vw, 1.65rem);
-  line-height: 2;
-  color: var(--ink-primary);
-  background-color: #ffffff;
-  border-right: 4px solid var(--olive-vine);
-  padding: 0.95rem 1.15rem;
-  border-radius: 8px;
-  white-space: pre-line;
-  margin-bottom: 1rem;
-  box-shadow: inset 0 0 0 1px var(--border-linen);
-}
-
-.translations {
-  display: grid;
-  gap: 0.75rem;
-  margin-bottom: 0.9rem;
-}
-
-.trans-block {
-  padding: 0.75rem 0.95rem;
-  background-color: rgba(255, 255, 255, 0.7);
-  border: 1px solid var(--border-linen);
-  border-radius: 8px;
-}
-
-.lang-label {
-  display: inline-block;
-  font-size: 0.76rem;
-  font-weight: 700;
-  color: var(--olive-vine);
-  margin-bottom: 0.2rem;
-}
-
-.trans-block p {
-  font-size: 0.94rem;
-  color: var(--ink-primary);
-}
-
-.source-link {
-  display: inline-block;
-  font-size: 0.85rem;
-  color: var(--olive-vine);
-  font-weight: 600;
-  text-decoration: none;
-  border-bottom: 1px dashed var(--olive-soft);
-  margin-top: 0.2rem;
-}
-
-.source-link:hover {
-  color: var(--ink-primary);
-  border-bottom-color: var(--ink-primary);
-}
-
-.grammar-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 0.75rem;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.grammar-header h4 {
-  font-size: 1rem;
-  color: var(--olive-vine);
-}
-
-.grammar-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 0.75rem;
-}
-
-.grammar-card {
-  width: 100%;
-  text-align: left;
-  font-family: inherit;
-  background-color: var(--card-inner);
-  border: 1px solid var(--border-linen);
-  border-radius: 10px;
-  padding: 0.9rem;
-  cursor: pointer;
-  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.grammar-card:hover {
-  border-color: var(--olive-vine);
-  background-color: #ffffff;
-}
-
-.grammar-card.is-open {
-  background-color: #ffffff;
-  border-color: var(--olive-vine);
-  box-shadow: 0 4px 14px rgba(74, 93, 58, 0.12);
-}
-
-.grammar-word-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 0.3rem;
-}
-
-.grammar-ar {
-  font-family: "Geeza Pro", "Amiri", "Traditional Arabic", serif;
-  font-size: 1.4rem;
-  color: var(--ink-primary);
-}
-
-.grammar-translit {
-  font-size: 0.82rem;
-  color: var(--olive-vine);
-  font-style: italic;
-  font-weight: 600;
-}
-
-.grammar-summary {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.grammar-meaning {
-  font-weight: 700;
-  font-size: 0.92rem;
-  color: var(--ink-primary);
-}
-
-.grammar-toggle-icon {
-  font-size: 0.8rem;
-  color: var(--olive-vine);
-  transition: transform 0.2s ease;
-}
-
-.grammar-card.is-open .grammar-toggle-icon {
-  transform: rotate(180deg);
-}
-
-.grammar-details {
-  display: none;
-  margin-top: 0.6rem;
-  padding-top: 0.55rem;
-  border-top: 1px dashed var(--border-linen);
-}
-
-.grammar-card.is-open .grammar-details {
-  display: block;
-}
-
-.grammar-tag {
-  font-size: 0.78rem;
-  color: var(--olive-vine);
-  font-weight: 600;
-  margin-bottom: 0.3rem;
-}
-
-.grammar-nuance {
-  font-size: 0.86rem;
-  color: var(--ink-secondary);
-}
-
-/* 第三區塊：應援名片生成器 */
-.card-generator-panel,
-.donation-panel {
-  grid-column: 1 / -1;
-}
-
-.generator-grid {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 1.5rem;
-  align-items: center;
-}
-
-.generator-intro {
-  font-size: 0.94rem;
-  color: var(--ink-secondary);
-  margin-bottom: 1.15rem;
-}
-
-.control-group {
-  margin-bottom: 1rem;
-}
-
-.control-group label {
-  display: block;
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--olive-vine);
-  margin-bottom: 0.35rem;
-}
-
-.control-group select {
-  width: 100%;
-  padding: 0.65rem 0.85rem;
-  font-family: inherit;
-  font-size: 0.95rem;
-  color: var(--ink-primary);
-  background-color: #ffffff;
-  border: 1px solid var(--border-linen);
-  border-radius: 10px;
-}
-
-.control-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  margin: 1.25rem 0 0.85rem;
-}
-
-.btn-primary,
-.btn-secondary {
-  width: 100%;
-  padding: 0.8rem 1rem;
-  border-radius: 10px;
-  font-family: inherit;
-  font-size: 0.95rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.btn-primary {
-  background-color: var(--olive-vine);
-  color: #FAF7F0;
-  border: 1.5px solid var(--olive-vine);
-}
-
-.btn-primary:hover {
-  background-color: #3a4a2d;
-}
-
-.btn-secondary {
-  background-color: var(--card-inner);
-  color: var(--olive-vine);
-  border: 1px solid var(--olive-soft);
-}
-
-.btn-secondary:hover {
-  background-color: #ffffff;
-}
-
-.ipad-tip {
-  font-size: 0.82rem;
-  color: var(--ink-secondary);
-  background-color: var(--card-inner);
-  padding: 0.65rem 0.85rem;
-  border-radius: 8px;
-  border: 1px dashed var(--border-linen);
-}
-
-.generator-preview {
-  display: flex;
-  justify-content: center;
-}
-
-.story-frame {
-  width: 100%;
-  max-width: 280px;
-  aspect-ratio: 9 / 16;
-  border-radius: 14px;
-  overflow: hidden;
-  border: 1.5px solid var(--olive-soft);
-  box-shadow: 0 10px 28px rgba(30, 25, 22, 0.14);
-  background-color: var(--cotton-base);
-}
-
-#story-canvas {
-  display: none;
-}
-
-.story-preview-img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: contain;
-}
-
-/* 第四區塊：人道援助管道 */
-.solidarity-quote {
-  font-size: 0.98rem;
-  color: var(--ink-primary);
-  background-color: var(--card-inner);
-  border-left: 4px solid var(--olive-vine);
-  padding: 0.95rem 1.15rem;
-  border-radius: 8px;
-  margin-bottom: 1.2rem;
-}
-
-.donation-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-  margin-bottom: 1.1rem;
-}
-
-.donation-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background-color: var(--card-inner);
-  border: 1px solid var(--border-linen);
-  border-radius: 12px;
-  padding: 1.1rem;
-}
-
-.donation-tag {
-  display: inline-block;
-  align-self: flex-start;
-  font-size: 0.76rem;
-  font-weight: 700;
-  color: var(--olive-vine);
-  background-color: rgba(74, 93, 58, 0.12);
-  padding: 0.18rem 0.55rem;
-  border-radius: 999px;
-  margin-bottom: 0.5rem;
-}
-
-.donation-card h3 {
-  font-size: 1rem;
-  margin-bottom: 0.45rem;
-}
-
-.donation-card p {
-  font-size: 0.88rem;
-  color: var(--ink-secondary);
-  margin-bottom: 1rem;
-  flex-grow: 1;
-}
-
-.donation-btn {
-  display: inline-block;
-  text-align: center;
-  padding: 0.65rem 0.85rem;
-  border-radius: 8px;
-  background-color: var(--olive-vine);
-  color: #FAF7F0;
-  text-decoration: none;
-  font-size: 0.88rem;
-  font-weight: 700;
-  transition: background-color 0.2s ease;
-}
-
-.donation-btn:hover {
-  background-color: #3a4a2d;
-}
-
-.security-note {
-  font-size: 0.82rem;
-  color: var(--ink-secondary);
-  background-color: rgba(255, 255, 255, 0.7);
-  border: 1px dashed var(--olive-soft);
-  border-radius: 8px;
-  padding: 0.75rem 0.95rem;
-}
-
-.site-footer {
-  text-align: center;
-  padding: 1.25rem;
-  color: var(--ink-secondary);
-  font-size: 0.82rem;
-}
-
-@media (max-width: 860px) {
-  .archive-layout,
-  .generator-grid,
-  .donation-grid {
-    grid-template-columns: 1fr;
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+let archiveItems = [];
+let activeMotifId = null;
+let activePoemId = null;
+
+async function initArchive() {
+  try {
+    const response = await fetch("data.json");
+    if (!response.ok) {
+      throw new Error("無法讀取 data.json");
+    }
+    const data = await response.json();
+    archiveItems = data.items || [];
+
+    if (archiveItems.length === 0) {
+      return;
+    }
+
+    renderMotifTabs();
+    renderPoemTabs();
+    initGeneratorControls();
+    selectMotif(archiveItems[0].id);
+  } catch (error) {
+    console.error(error);
+    document.getElementById("motif-title-zh").textContent =
+      "讀取 data.json 失敗，請確認檔案位於同一資料夾並透過 GitHub Pages 開啟。";
   }
 }
+
+function renderMotifTabs() {
+  const container = document.getElementById("motif-tabs");
+  container.innerHTML = "";
+
+  archiveItems.forEach((item) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "motif-tab";
+    btn.dataset.id = item.id;
+    btn.innerHTML = `
+      <span class="tab-zh">${item.motif_name_zh}</span>
+      <span class="tab-ar" dir="rtl" lang="ar">${item.motif_name_ar}</span>
+    `;
+    btn.addEventListener("click", () => selectMotif(item.id));
+    container.appendChild(btn);
+  });
+}
+
+function renderPoemTabs() {
+  const container = document.getElementById("poem-tabs");
+  container.innerHTML = "";
+
+  archiveItems.forEach((item) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "poem-tab";
+    btn.dataset.id = item.id;
+    btn.innerHTML = `
+      <span class="tab-zh">${item.poetry.author_zh}</span>
+      <span class="tab-ar" dir="rtl" lang="ar">${item.poetry.author_ar}</span>
+      <span class="tab-sub">對應圖騰：${item.motif_name_zh}</span>
+    `;
+    btn.addEventListener("click", () => selectPoem(item.id));
+    container.appendChild(btn);
+  });
+}
+
+function selectMotif(id) {
+  const item = archiveItems.find((entry) => entry.id === id);
+  if (!item) return;
+
+  activeMotifId = id;
+
+  document.querySelectorAll(".motif-tab").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.id === id);
+  });
+
+  renderCrossStitchSVG(item.svg_grid, item.colors);
+
+  document.getElementById("motif-title-zh").textContent =
+    `${item.motif_name_zh}（${item.motif_name_en}）`;
+  document.getElementById("motif-title-ar").textContent = item.motif_name_ar;
+  document.getElementById("motif-region").textContent = `傳統地域：${item.region}`;
+  document.getElementById("symbol-traditional").textContent = item.symbolism.traditional;
+  document.getElementById("symbol-contemporary").textContent = item.symbolism.contemporary;
+  document.getElementById("motif-source-link").href = item.motif_source_url;
+
+  const motifSelect = document.getElementById("card-motif-select");
+  if (motifSelect) {
+    motifSelect.value = id;
+  }
+
+  // 點選圖騰時，同步切換為該圖騰的配對詩文
+  selectPoem(id);
+}
+
+function selectPoem(id) {
+  const item = archiveItems.find((entry) => entry.id === id);
+  if (!item) return;
+
+  activePoemId = id;
+
+  document.querySelectorAll(".poem-tab").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.id === id);
+  });
+
+  const { poetry } = item;
+  document.getElementById("author-name").textContent =
+    `${poetry.author_zh}（${poetry.author_ar} / ${poetry.author_en}）`;
+  document.getElementById("author-context").textContent = poetry.context;
+  document.getElementById("arabic-text").textContent = poetry.arabic_text;
+  document.getElementById("zh-translation").textContent = poetry.zh_translation;
+  document.getElementById("en-translation").textContent = poetry.en_translation;
+  document.getElementById("poetry-source-link").href = poetry.source_url;
+
+  renderGrammarCards(poetry.grammar_notes);
+
+  const poemSelect = document.getElementById("card-poem-select");
+  if (poemSelect) {
+    poemSelect.value = id;
+    drawStoryCard();
+  }
+}
+
+function renderGrammarCards(notes) {
+  const grammarGrid = document.getElementById("grammar-grid");
+  grammarGrid.innerHTML = "";
+
+  notes.forEach((note, index) => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "grammar-card";
+    if (index === 0) {
+      card.classList.add("is-open");
+      card.setAttribute("aria-expanded", "true");
+    } else {
+      card.setAttribute("aria-expanded", "false");
+    }
+
+    card.innerHTML = `
+      <div class="grammar-word-row">
+        <span class="grammar-translit">${note.transliteration}</span>
+        <span class="grammar-ar" dir="rtl" lang="ar">${note.word}</span>
+      </div>
+      <div class="grammar-summary">
+        <span class="grammar-meaning">${note.meaning_zh}</span>
+        <span class="grammar-toggle-icon" aria-hidden="true">▾</span>
+      </div>
+      <div class="grammar-details">
+        <p class="grammar-tag">${note.grammar}</p>
+        <p class="grammar-nuance">${note.nuance}</p>
+      </div>
+    `;
+
+    card.addEventListener("click", () => {
+      const isOpen = card.classList.toggle("is-open");
+      card.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+
+    grammarGrid.appendChild(card);
+  });
+}
+
+function renderCrossStitchSVG(grid, colors) {
+  const svg = document.getElementById("tatreez-svg");
+  svg.innerHTML = "";
+
+  const rows = grid.length;
+  const cols = grid[0].length;
+  const cellSize = 220 / cols;
+  const pad = cellSize * 0.2;
+
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const x = c * cellSize;
+      const y = r * cellSize;
+
+      const bgRect = document.createElementNS(SVG_NS, "rect");
+      bgRect.setAttribute("x", x);
+      bgRect.setAttribute("y", y);
+      bgRect.setAttribute("width", cellSize);
+      bgRect.setAttribute("height", cellSize);
+      bgRect.setAttribute("fill", "none");
+      bgRect.setAttribute("stroke", "rgba(74, 93, 58, 0.16)");
+      bgRect.setAttribute("stroke-width", "0.6");
+      svg.appendChild(bgRect);
+
+      const cellValue = grid[r][c];
+      if (cellValue === 0) continue;
+
+      const stitchColor = cellValue === 1 ? colors.primary : colors.secondary;
+      drawCrossStitch(svg, x + pad, y + pad, x + cellSize - pad, y + cellSize - pad, stitchColor);
+    }
+  }
+}
+
+function drawCrossStitch(svg, x1, y1, x2, y2, color) {
+  const line1 = document.createElementNS(SVG_NS, "line");
+  line1.setAttribute("x1", x1);
+  line1.setAttribute("y1", y1);
+  line1.setAttribute("x2", x2);
+  line1.setAttribute("y2", y2);
+  line1.setAttribute("stroke", color);
+  line1.setAttribute("stroke-width", "2.6");
+  line1.setAttribute("stroke-linecap", "round");
+
+  const line2 = document.createElementNS(SVG_NS, "line");
+  line2.setAttribute("x1", x2);
+  line2.setAttribute("y1", y1);
+  line2.setAttribute("x2", x1);
+  line2.setAttribute("y2", y2);
+  line2.setAttribute("stroke", color);
+  line2.setAttribute("stroke-width", "2.6");
+  line2.setAttribute("stroke-linecap", "round");
+
+  svg.appendChild(line1);
+  svg.appendChild(line2);
+}
+
+/* ===== 03｜IG Story (1080x1920) 數位 Tatreez 應援名片生成器 ===== */
+function initGeneratorControls() {
+  const motifSelect = document.getElementById("card-motif-select");
+  const poemSelect = document.getElementById("card-poem-select");
+  const syncBtn = document.getElementById("sync-current-btn");
+  const downloadBtn = document.getElementById("download-card-btn");
+
+  motifSelect.innerHTML = "";
+  poemSelect.innerHTML = "";
+
+  archiveItems.forEach((item) => {
+    const optM = document.createElement("option");
+    optM.value = item.id;
+    optM.textContent = `${item.motif_name_zh}（${item.motif_name_ar}）`;
+    motifSelect.appendChild(optM);
+
+    const optP = document.createElement("option");
+    optP.value = item.id;
+    optP.textContent = `${item.poetry.author_zh} — ${item.poetry.zh_translation.slice(0, 18)}...`;
+    poemSelect.appendChild(optP);
+  });
+
+  motifSelect.addEventListener("change", drawStoryCard);
+  poemSelect.addEventListener("change", drawStoryCard);
+
+  syncBtn.addEventListener("click", () => {
+    if (!activeMotifId || !activePoemId) return;
+    motifSelect.value = activeMotifId;
+    poemSelect.value = activePoemId;
+    drawStoryCard();
+  });
+
+  downloadBtn.addEventListener("click", downloadStoryCard);
+}
+
+function drawStoryCard() {
+  const motifId = document.getElementById("card-motif-select").value;
+  const poemId = document.getElementById("card-poem-select").value;
+  const motifItem = archiveItems.find((i) => i.id === motifId) || archiveItems[0];
+  const poemItem = archiveItems.find((i) => i.id === poemId) || archiveItems[0];
+  if (!motifItem || !poemItem) return;
+
+  const canvas = document.getElementById("story-canvas");
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width;
+  const H = canvas.height;
+
+  ctx.fillStyle = "#F3EDE1";
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.save();
+  ctx.strokeStyle = "rgba(17, 17, 17, 0.06)";
+  ctx.lineWidth = 2;
+  const step = 44;
+  for (let i = -H; i < W + H; i += step) {
+    ctx.beginPath();
+    ctx.moveTo(i, 0);
+    ctx.lineTo(i + H, H);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(i, H);
+    ctx.lineTo(i + H, 0);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  ctx.strokeStyle = "#4A5D3A";
+  ctx.lineWidth = 5;
+  ctx.strokeRect(56, 56, W - 112, H - 112);
+  ctx.lineWidth = 2;
+  ctx.strokeRect(74, 74, W - 148, H - 148);
+
+  const corners = [
+    [74, 74],
+    [W - 74, 74],
+    [74, H - 74],
+    [W - 74, H - 74]
+  ];
+  ctx.fillStyle = "#EE2A35";
+  corners.forEach(([cx, cy]) => {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(Math.PI / 4);
+    ctx.fillRect(-7, -7, 14, 14);
+    ctx.restore();
+  });
+
+  ctx.fillStyle = "#4A5D3A";
+  ctx.textAlign = "center";
+  ctx.font = "bold 28px 'PingFang TC', 'Noto Sans TC', sans-serif";
+  ctx.fillText("繡線裡的語言｜TATREEZ & GAZA MEMORY", W / 2, 165);
+
+  const grid = motifItem.svg_grid;
+  const rows = grid.length;
+  const cols = grid[0].length;
+  const stitchBoxSize = 460;
+  const cell = stitchBoxSize / cols;
+  const startX = (W - stitchBoxSize) / 2;
+  const startY = 230;
+
+  ctx.fillStyle = "rgba(250, 247, 240, 0.86)";
+  ctx.fillRect(startX - 32, startY - 32, stitchBoxSize + 64, stitchBoxSize + 64);
+  ctx.strokeStyle = "rgba(74, 93, 58, 0.35)";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(startX - 32, startY - 32, stitchBoxSize + 64, stitchBoxSize + 64);
+
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const val = grid[r][c];
+      if (val === 0) continue;
+      const x = startX + c * cell;
+      const y = startY + r * cell;
+      const pad = cell * 0.2;
+      ctx.strokeStyle = val === 1 ? motifItem.colors.primary : motifItem.colors.secondary;
+      ctx.lineWidth = 7;
+      ctx.lineCap = "round";
+
+      ctx.beginPath();
+      ctx.moveTo(x + pad, y + pad);
+      ctx.lineTo(x + cell - pad, y + cell - pad);
+      ctx.moveTo(x + cell - pad, y + pad);
+      ctx.lineTo(x + pad, y + cell - pad);
+      ctx.stroke();
+    }
+  }
+
+  ctx.fillStyle = "#1E1916";
+  ctx.font = "bold 46px 'PingFang TC', 'Noto Sans TC', sans-serif";
+  ctx.fillText(`${motifItem.motif_name_zh}  ${motifItem.motif_name_ar}`, W / 2, 795);
+
+  ctx.fillStyle = "#544A41";
+  ctx.font = "26px 'PingFang TC', 'Noto Sans TC', sans-serif";
+  ctx.fillText(motifItem.region, W / 2, 845);
+
+  ctx.strokeStyle = "rgba(74, 93, 58, 0.4)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(180, 895);
+  ctx.lineTo(W - 180, 895);
+  ctx.stroke();
+
+  ctx.save();
+  ctx.fillStyle = "#1E1916";
+  ctx.direction = "rtl";
+  ctx.textAlign = "center";
+  ctx.font = "48px 'Geeza Pro', 'Amiri', 'Traditional Arabic', serif";
+  const arLines = wrapText(ctx, poemItem.poetry.arabic_text, W - 220);
+  let yCursor = 985;
+  arLines.forEach((line) => {
+    ctx.fillText(line, W / 2, yCursor);
+    yCursor += 74;
+  });
+  ctx.restore();
+
+  yCursor += 30;
+  ctx.fillStyle = "#3D342D";
+  ctx.textAlign = "center";
+  ctx.font = "34px 'PingFang TC', 'Noto Sans TC', sans-serif";
+  const zhLines = wrapTextByChar(ctx, poemItem.poetry.zh_translation, W - 220);
+  zhLines.forEach((line) => {
+    ctx.fillText(line, W / 2, yCursor);
+    yCursor += 54;
+  });
+
+  ctx.fillStyle = "#4A5D3A";
+  ctx.font = "bold 30px 'PingFang TC', 'Noto Sans TC', sans-serif";
+  ctx.fillText(`—— ${poemItem.poetry.author_zh}（${poemItem.poetry.author_ar}）`, W / 2, Math.min(yCursor + 48, 1710));
+
+  ctx.fillStyle = "#544A41";
+  ctx.font = "24px 'PingFang TC', 'Noto Sans TC', sans-serif";
+  ctx.fillText("《繡線裡的語言》數位人文典藏｜拒絕 AI 虛構圖騰，守護文化真實", W / 2, 1805);
+
+  const previewImg = document.getElementById("story-preview-img");
+  if (previewImg) {
+    previewImg.src = canvas.toDataURL("image/png");
+  }
+}
+
+function wrapText(ctx, text, maxWidth) {
+  const paragraphs = text.split("\n");
+  const lines = [];
+  paragraphs.forEach((para) => {
+    const words = para.trim().split(/\s+/);
+    let current = "";
+    words.forEach((word) => {
+      const test = current ? `${current} ${word}` : word;
+      if (ctx.measureText(test).width > maxWidth && current) {
+        lines.push(current);
+        current = word;
+      } else {
+        current = test;
+      }
+    });
+    if (current) lines.push(current);
+  });
+  return lines;
+}
+
+function wrapTextByChar(ctx, text, maxWidth) {
+  const lines = [];
+  let current = "";
+  for (const ch of text) {
+    const test = current + ch;
+    if (ctx.measureText(test).width > maxWidth && current) {
+      lines.push(current);
+      current = ch;
+    } else {
+      current = test;
+    }
+  }
+  if (current) lines.push(current);
+  return lines;
+}
+
+function downloadStoryCard() {
+  const canvas = document.getElementById("story-canvas");
+  const motifId = document.getElementById("card-motif-select").value;
+  const link = document.createElement("a");
+  link.download = `tatreez-story-${motifId}.png`;
+  link.href = canvas.toDataURL("image/png");
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
+document.addEventListener("DOMContentLoaded", initArchive);
