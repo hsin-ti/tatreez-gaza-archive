@@ -20,7 +20,6 @@ body {
   position: relative;
   font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
   background-color: var(--cotton-base);
-  /* 第二層：Keffiyeh 漁網交叉網格（雙向 90°，#111111 1px，opacity 0.09） */
   background-image:
     repeating-linear-gradient(
       45deg,
@@ -41,7 +40,6 @@ body {
   min-height: 100vh;
 }
 
-/* 第一層與第三層 SVG 無縫平鋪畫布 */
 .textile-bg {
   position: fixed;
   inset: 0;
@@ -74,7 +72,6 @@ body {
   padding: 1.5rem 1.75rem;
 }
 
-/* 第四層：容器邊緣橄欖綠 #4A5D3A 藤蔓邊飾與極小紅色線結節點 */
 .vine-frame {
   position: relative;
   border: 1.5px solid var(--olive-vine);
@@ -170,7 +167,6 @@ body {
   font-weight: 600;
 }
 
-/* 圖騰切換按鈕 */
 .motif-tabs {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -214,7 +210,6 @@ body {
   opacity: 0.88;
 }
 
-/* SVG 刺繡布面區 */
 .canvas-stage {
   display: flex;
   flex-direction: column;
@@ -293,7 +288,6 @@ body {
   color: var(--ink-primary);
 }
 
-/* 右欄：詩歌與阿拉伯文語義面板 */
 .poem-stage {
   background-color: var(--card-inner);
   border: 1px solid var(--border-linen);
@@ -368,7 +362,6 @@ body {
   border-bottom-color: var(--ink-primary);
 }
 
-/* 可點擊展開的阿拉伯文詞根與語法導讀卡片 */
 .grammar-header {
   display: flex;
   justify-content: space-between;
@@ -478,6 +471,122 @@ body {
   color: var(--ink-secondary);
 }
 
+/* 第三區塊：應援名片生成器 */
+.card-generator-panel {
+  grid-column: 1 / -1;
+}
+
+.generator-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.generator-intro {
+  font-size: 0.94rem;
+  color: var(--ink-secondary);
+  margin-bottom: 1.15rem;
+}
+
+.control-group {
+  margin-bottom: 1rem;
+}
+
+.control-group label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--olive-vine);
+  margin-bottom: 0.35rem;
+}
+
+.control-group select {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--ink-primary);
+  background-color: #ffffff;
+  border: 1px solid var(--border-linen);
+  border-radius: 10px;
+}
+
+.control-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin: 1.25rem 0 0.85rem;
+}
+
+.btn-primary,
+.btn-secondary {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--olive-vine);
+  color: #FAF7F0;
+  border: 1.5px solid var(--olive-vine);
+}
+
+.btn-primary:hover {
+  background-color: #3a4a2d;
+}
+
+.btn-secondary {
+  background-color: var(--card-inner);
+  color: var(--olive-vine);
+  border: 1px solid var(--olive-soft);
+}
+
+.btn-secondary:hover {
+  background-color: #ffffff;
+}
+
+.ipad-tip {
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+  background-color: var(--card-inner);
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  border: 1px dashed var(--border-linen);
+}
+
+.generator-preview {
+  display: flex;
+  justify-content: center;
+}
+
+.story-frame {
+  width: 100%;
+  max-width: 280px;
+  aspect-ratio: 9 / 16;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1.5px solid var(--olive-soft);
+  box-shadow: 0 10px 28px rgba(30, 25, 22, 0.14);
+  background-color: var(--cotton-base);
+}
+
+#story-canvas {
+  display: none;
+}
+
+.story-preview-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
 .site-footer {
   text-align: center;
   padding: 1.25rem;
@@ -486,7 +595,8 @@ body {
 }
 
 @media (max-width: 860px) {
-  .archive-layout {
+  .archive-layout,
+  .generator-grid {
     grid-template-columns: 1fr;
   }
 }
