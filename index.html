@@ -4,35 +4,106 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>繡線裡的語言｜巴勒斯坦 Tatreez 幾何符號學與加薩記憶典藏</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Sans+TC:wght@400;500;700&display=swap"
-    rel="stylesheet"
-  />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- 巴勒斯坦紡織視覺語言：四層無縫平鋪背景（棉布底色 + feTurbulence 織紋 + Keffiyeh 漁網 + Tatreez 56px SVG Pattern） -->
+  <div class="textile-bg" aria-hidden="true">
+    <svg class="textile-svg" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- 第一層：極淡棉布織紋雜訊 (opacity 0.04) -->
+        <filter id="cotton-weave-noise" x="0%" y="0%" width="100%" height="100%">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.85"
+            numOctaves="3"
+            seed="7"
+            stitchTiles="stitch"
+            result="noise"
+          />
+          <feColorMatrix type="saturate" values="0" />
+        </filter>
+
+        <!-- 第三層：56px Tatreez 十字繡幾何單元（中心 Pasha's Tent 凹陷方形 + 四角小菱形/三角形） -->
+        <pattern id="tatreez-pasha-pattern" width="56" height="56" patternUnits="userSpaceOnUse">
+          <!-- 中心 Pasha's Tent 凹陷方形（四邊向內微凹的刺繡幾何） -->
+          <path
+            d="M17 17 Q28 22 39 17 Q34 28 39 39 Q28 34 17 39 Q22 28 17 17 Z"
+            fill="none"
+            stroke="#111111"
+            stroke-opacity="0.12"
+            stroke-width="1.15"
+            stroke-dasharray="2.4 1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <!-- 中心十字繡小菱形芯 -->
+          <path
+            d="M28 23 L33 28 L28 33 L23 28 Z"
+            fill="none"
+            stroke="#111111"
+            stroke-opacity="0.12"
+            stroke-width="1"
+            stroke-dasharray="1.8 1.6"
+          />
+
+          <!-- 四角小菱形／三角形邊飾 -->
+          <path
+            d="M0 0 L8 0 L0 8 Z M56 0 L48 0 L56 8 Z M0 56 L8 56 L0 48 Z M56 56 L48 56 L56 48 Z"
+            fill="none"
+            stroke="#111111"
+            stroke-opacity="0.12"
+            stroke-width="1"
+            stroke-dasharray="2 1.8"
+          />
+          <path
+            d="M28 3 L31 6 L28 9 L25 6 Z M28 47 L31 50 L28 53 L25 50 Z M3 28 L6 25 L9 28 L6 31 Z M47 28 L50 25 L53 28 L50 31 Z"
+            fill="none"
+            stroke="#111111"
+            stroke-opacity="0.12"
+            stroke-width="0.95"
+            stroke-dasharray="1.6 1.6"
+          />
+
+          <!-- 第四層極小紅色線結點（面積遠小於 3%） -->
+          <circle cx="28" cy="28" r="1.1" fill="#EE2A35" fill-opacity="0.45" />
+          <circle cx="6" cy="6" r="0.85" fill="#EE2A35" fill-opacity="0.35" />
+          <circle cx="50" cy="50" r="0.85" fill="#EE2A35" fill-opacity="0.35" />
+        </pattern>
+      </defs>
+
+      <!-- 套用 Tatreez 56px 圖樣層 -->
+      <rect width="100%" height="100%" fill="url(#tatreez-pasha-pattern)" />
+      <!-- 疊加織紋雜訊層 -->
+      <rect width="100%" height="100%" filter="url(#cotton-weave-noise)" opacity="0.04" />
+    </svg>
+  </div>
+
   <header class="site-header">
-    <div class="header-inner">
+    <div class="header-inner vine-frame">
+      <span class="stitch-node node-tl" aria-hidden="true"></span>
+      <span class="stitch-node node-tr" aria-hidden="true"></span>
       <p class="eyebrow">Digital Humanities &amp; Arabic Literary Archive</p>
       <h1>繡線裡的語言：巴勒斯坦 Tatreez 幾何符號學與加薩記憶</h1>
       <p class="subtitle">
-        拒絕生成虛假圖騰，以真實傳統十字繡網格為索引，透過 AI 輔助阿拉伯語雙語語義轉譯，聽見戰火下的第一手生命故事。
+        以傳統棉布與十字繡幾何為經緯，結合真實阿拉伯文當代詩歌與語法導讀，在日常織紋中保存個體記憶與文化尊嚴。
       </p>
     </div>
   </header>
 
   <main class="archive-layout">
     <!-- 左欄：互動式 SVG 刺繡網格解碼器 -->
-    <section class="panel decoder-panel" aria-label="互動式 SVG 刺繡網格解碼器">
+    <section class="panel vine-frame decoder-panel" aria-label="互動式 SVG 刺繡網格解碼器">
+      <span class="stitch-node node-tl" aria-hidden="true"></span>
+      <span class="stitch-node node-br" aria-hidden="true"></span>
+
       <div class="panel-header">
         <h2>01｜Tatreez 幾何網格解碼器</h2>
-        <span class="hint">點擊下方圖騰切換解析</span>
+        <span class="hint">點擊圖騰切換符號與詩文</span>
       </div>
 
       <div id="motif-tabs" class="motif-tabs" role="tablist" aria-label="刺繡圖騰選單">
-        <!-- 由 app.js 動態產生按鈕 -->
+        <!-- 由 app.js 動態產生 -->
       </div>
 
       <div class="canvas-stage">
@@ -69,7 +140,10 @@
     </section>
 
     <!-- 右欄：個體故事與阿拉伯文語義轉譯面板 -->
-    <section class="panel poetry-panel" aria-label="個體故事與阿拉伯文語義轉譯面板">
+    <section class="panel vine-frame poetry-panel" aria-label="個體故事與阿拉伯文語義轉譯面板">
+      <span class="stitch-node node-tr" aria-hidden="true"></span>
+      <span class="stitch-node node-bl" aria-hidden="true"></span>
+
       <div class="panel-header">
         <h2>02｜加薩原聲與 AI 雙語語義導讀</h2>
         <span class="badge">真實文本 × 語言解析</span>
@@ -77,10 +151,8 @@
 
       <article class="poem-stage">
         <div class="author-row">
-          <div>
-            <h3 id="author-name"></h3>
-            <p id="author-context" class="author-context"></p>
-          </div>
+          <h3 id="author-name"></h3>
+          <p id="author-context" class="author-context"></p>
         </div>
 
         <blockquote id="arabic-text" class="arabic-poem" dir="rtl" lang="ar"></blockquote>
@@ -104,17 +176,17 @@
       <div class="grammar-section">
         <div class="grammar-header">
           <h4>阿拉伯文詞根與語法導讀</h4>
-          <span class="hint">點擊詞卡即可閱讀語法與人文語境</span>
+          <span class="hint">點擊下方任一詞卡展開詞根與語境解析</span>
         </div>
         <div id="grammar-grid" class="grammar-grid">
-          <!-- 由 app.js 動態產生詞彙解析卡片 -->
+          <!-- 由 app.js 動態產生可點擊詞卡 -->
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>Day 2 基礎互動典藏版｜資料來源皆附原始出處連結，將於 Day 3 加入 IG Story 應援名片生成器。</p>
+    <p>《繡線裡的語言》數位人文典藏計畫｜暖棉布紡織視覺系統（無外部依賴靜態版）</p>
   </footer>
 
   <script src="app.js"></script>
