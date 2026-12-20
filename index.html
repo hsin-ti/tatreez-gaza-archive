@@ -687,6 +687,143 @@ body {
   padding: 0.75rem 0.95rem;
 }
 
+
+/* 阿拉伯語朗讀工具列 */
+.audio-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.9rem;
+}
+
+.audio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  border: 1.25px solid var(--olive-vine);
+  background-color: #ffffff;
+  color: var(--olive-vine);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.audio-btn:hover {
+  background-color: rgba(74, 93, 58, 0.08);
+}
+
+.audio-btn.is-speaking {
+  background-color: var(--olive-vine);
+  color: #FAF7F0;
+}
+
+.audio-status {
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+}
+
+/* 第五區塊：策展理念與 AI Prompt 方法論 */
+.methodology-panel {
+  grid-column: 1 / -1;
+}
+
+.method-intro {
+  font-size: 0.93rem;
+  color: var(--ink-secondary);
+  margin-bottom: 1rem;
+}
+
+.method-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.method-item {
+  background-color: var(--card-inner);
+  border: 1px solid var(--border-linen);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.method-item[open] {
+  background-color: #ffffff;
+  border-color: var(--olive-vine);
+  box-shadow: 0 4px 14px rgba(74, 93, 58, 0.1);
+}
+
+.method-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 0.95rem 1.15rem;
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--ink-primary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.method-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.method-item summary::after {
+  content: "▾";
+  color: var(--olive-vine);
+  font-size: 0.95rem;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.method-item[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.method-body {
+  padding: 0 1.15rem 1.1rem;
+  border-top: 1px dashed var(--border-linen);
+  font-size: 0.91rem;
+  color: var(--ink-primary);
+  line-height: 1.75;
+}
+
+.method-body p {
+  margin-top: 0.7rem;
+}
+
+.method-body ul {
+  margin-top: 0.5rem;
+  padding-left: 1.35rem;
+}
+
+.method-body li {
+  margin-bottom: 0.3rem;
+}
+
+.prompt-preview {
+  margin-top: 0.75rem;
+  background-color: var(--cotton-base);
+  border: 1px solid var(--olive-soft);
+  border-left: 4px solid var(--olive-vine);
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: var(--ink-primary);
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+
 .site-footer {
   text-align: center;
   padding: 1.25rem;
@@ -782,6 +919,14 @@ body {
         </div>
 
         <blockquote id="arabic-text" class="arabic-poem" dir="rtl" lang="ar"></blockquote>
+
+        <div class="audio-toolbar">
+          <button type="button" id="speak-ar-btn" class="audio-btn" aria-pressed="false">
+            <span id="speak-ar-icon" aria-hidden="true">▶</span>
+            <span id="speak-ar-label">聆聽阿拉伯語朗讀</span>
+          </button>
+          <span id="audio-status" class="audio-status">使用瀏覽器內建語音（無需外部 API）</span>
+        </div>
 
         <div class="translations">
           <div class="trans-block">
@@ -923,10 +1068,73 @@ body {
         <strong>安全與真實性說明（Genuine &amp; Secure）：</strong>以上連結皆指向各國際人道與人權組織之官方正式網站（HTTPS 加密連線）。點擊後將直接前往機構官方捐款頁面，所有金流與交易皆由該機構安全系統獨立處理（All transactions are done securely via official organizational portals），本典藏網頁不經手任何款項或個人資訊。
       </p>
     </section>
+
+    <!-- 第五區塊：策展理念與 AI Prompt 方法論 -->
+    <section class="panel vine-frame methodology-panel" aria-label="策展理念與 AI Prompt 方法論">
+      <span class="stitch-node node-tl" aria-hidden="true"></span>
+      <span class="stitch-node node-tr" aria-hidden="true"></span>
+      <span class="stitch-node node-bl" aria-hidden="true"></span>
+      <span class="stitch-node node-br" aria-hidden="true"></span>
+
+      <div class="panel-header">
+        <h2>05｜策展理念與 AI Prompt 方法論</h2>
+        <span class="badge">文化真實 × 負責任的 AI 轉譯</span>
+      </div>
+
+      <p class="method-intro">
+        點擊下方各項目，了解本典藏網頁如何在數位人文脈絡下劃定 AI 的使用邊界，並以結構化 Prompt 輔助阿拉伯語文本轉譯。
+      </p>
+
+      <div class="method-list">
+        <details class="method-item" open>
+          <summary>為什麼拒絕用 AI 生成刺繡圖案？（文化真實性與工藝尊嚴）</summary>
+          <div class="method-body">
+            <p>
+              巴勒斯坦傳統刺繡（Tatreez）並非單純的裝飾花紋，而是一套承載地域身分、家族記憶與歷史經驗的「幾何視覺語言」。使用圖像生成式 AI 產出看似相似卻無文化脈絡的偽圖騰，容易抹除手工藝背後真實的地域差異與傳承價值。
+            </p>
+            <ul>
+              <li><strong>真實網格座標：</strong>本網站的四款圖騰皆依據公開文化考據資料，手工轉錄為二維座標陣列，再以原生 SVG 十字繡筆畫（<code>×</code>）渲染。</li>
+              <li><strong>四層紡織視覺系統：</strong>背景以暖棉布米色（<code>#F3EDE1</code>）、Keffiyeh 雙向漁網格線與 56px <em>Pasha's Tent</em> 針腳 SVG 構成，避免「戰地風」或過度戲劇化的異域想像。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="method-item">
+          <summary>AI 在本專案的角色：語言轉譯者與離線預存 JSON 架構</summary>
+          <div class="method-body">
+            <p>
+              本專案將大型語言模型（LLM）嚴格定位為<strong>「語言與知識的輔助轉譯者」</strong>。所有詩作皆先經人工查證作者、阿拉伯文原文與公開出處，再交由 AI 協助梳理詞根、詞性、雙語翻譯與語境對照。
+            </p>
+            <ul>
+              <li><strong>預存靜態資料庫（<code>data.json</code>）：</strong>將人工審校後的 AI 解析結果預先儲存為靜態 JSON，而非讓網頁前端直接帶入 API Key 呼叫模型。</li>
+              <li><strong>零金鑰外洩風險與穩定展示：</strong>部署於 GitHub Pages 上可確保使用者免填金鑰、無配額中斷，並完整保留阿文排版與文本正確性。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="method-item">
+          <summary>阿拉伯文雙語解析 System Prompt 設計範例</summary>
+          <div class="method-body">
+            <p>
+              為了讓 LLM 以具備人文溫度且符合阿拉伯語法學的語氣產出導讀，而非冷硬的逐字機翻，本專案設計了以下核心提示詞框架：
+            </p>
+            <pre class="prompt-preview">角色：你是精通阿拉伯文學、詞源學與當代中東歷史的人文轉譯助教。
+任務：閱讀提供的加薩當代阿拉伯文詩句與其對應的 Tatreez 刺繡圖騰，產出結構化 JSON 導讀。
+
+原則：
+1. 忠於阿拉伯文原文：不得捏造、改寫或遺漏詩句，標明原始出處。
+2. 語言學精準度：挑選 3–4 個關鍵詞，標註轉寫（transliteration）、三字母詞根（root）、詞性變化（如動型 Form 或正偏組合 إضافة）。
+3. 人文溫度與克制：語氣平實真摯，避免口號化、過度煽情或簡化個體生命經驗。
+4. 跨媒介對話：說明詩句意象如何與傳統刺繡圖騰的幾何與歷史象徵產生呼應。
+5. 輸出格式：嚴格以繁體中文與英文雙語欄位輸出 JSON，供網頁直接讀取。</pre>
+          </div>
+        </details>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <p>《繡線裡的語言》數位人文典藏計畫｜暖棉布紡織視覺系統（無外部依賴靜態版）</p>
+    <p>《繡線裡的語言》數位人文典藏計畫｜含語音朗讀與 AI Prompt 方法論（無外部依賴靜態版）</p>
   </footer>
 
   <script>
@@ -951,6 +1159,7 @@ async function initArchive() {
 
     renderMotifTabs();
     renderPoemTabs();
+    initSpeechControls();
     initGeneratorControls();
     selectMotif(archiveItems[0].id);
   } catch (error) {
@@ -1030,6 +1239,7 @@ function selectPoem(id) {
   const item = archiveItems.find((entry) => entry.id === id);
   if (!item) return;
 
+  stopArabicSpeech();
   activePoemId = id;
 
   document.querySelectorAll(".poem-tab").forEach((btn) => {
@@ -1373,6 +1583,95 @@ function downloadStoryCard() {
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
+}
+
+
+/* ===== 阿拉伯語詩句朗讀（瀏覽器內建 SpeechSynthesis API） ===== */
+let currentUtterance = null;
+
+function initSpeechControls() {
+  const speakBtn = document.getElementById("speak-ar-btn");
+  if (!speakBtn) return;
+
+  if (!("speechSynthesis" in window)) {
+    speakBtn.disabled = true;
+    document.getElementById("audio-status").textContent = "此瀏覽器不支援語音朗讀功能";
+    return;
+  }
+
+  speakBtn.addEventListener("click", toggleArabicSpeech);
+  window.addEventListener("beforeunload", stopArabicSpeech);
+}
+
+function toggleArabicSpeech() {
+  if (!("speechSynthesis" in window)) return;
+
+  if (window.speechSynthesis.speaking) {
+    stopArabicSpeech();
+    return;
+  }
+
+  const item = archiveItems.find((entry) => entry.id === activePoemId);
+  if (!item || !item.poetry || !item.poetry.arabic_text) return;
+
+  const statusEl = document.getElementById("audio-status");
+  const speakBtn = document.getElementById("speak-ar-btn");
+  const iconEl = document.getElementById("speak-ar-icon");
+  const labelEl = document.getElementById("speak-ar-label");
+
+  const utterance = new SpeechSynthesisUtterance(item.poetry.arabic_text);
+  utterance.lang = "ar-SA";
+  utterance.rate = 0.85;
+
+  const voices = window.speechSynthesis.getVoices();
+  const arabicVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("ar"));
+  if (arabicVoice) {
+    utterance.voice = arabicVoice;
+    utterance.lang = arabicVoice.lang;
+  }
+
+  utterance.onstart = () => {
+    speakBtn.classList.add("is-speaking");
+    speakBtn.setAttribute("aria-pressed", "true");
+    iconEl.textContent = "■";
+    labelEl.textContent = "停止朗讀";
+    statusEl.textContent = arabicVoice
+      ? `正在朗讀（${arabicVoice.name}）`
+      : "正在嘗試以系統預設阿拉伯語音朗讀...";
+  };
+
+  utterance.onend = () => {
+    resetSpeechUI();
+    statusEl.textContent = "朗讀結束";
+  };
+
+  utterance.onerror = () => {
+    resetSpeechUI();
+    statusEl.textContent = "若沒有聲音，請確認裝置已下載阿拉伯語語音套件。";
+  };
+
+  currentUtterance = utterance;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(utterance);
+}
+
+function stopArabicSpeech() {
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+  currentUtterance = null;
+  resetSpeechUI();
+}
+
+function resetSpeechUI() {
+  const speakBtn = document.getElementById("speak-ar-btn");
+  const iconEl = document.getElementById("speak-ar-icon");
+  const labelEl = document.getElementById("speak-ar-label");
+  if (!speakBtn || !iconEl || !labelEl) return;
+  speakBtn.classList.remove("is-speaking");
+  speakBtn.setAttribute("aria-pressed", "false");
+  iconEl.textContent = "▶";
+  labelEl.textContent = "聆聽阿拉伯語朗讀";
 }
 
 document.addEventListener("DOMContentLoaded", initArchive);
